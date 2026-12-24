@@ -6,7 +6,8 @@
     python tools/pack.py     -> dist/agent-file-receipts.zip (everything), dist/agent-receipts.pyz (the tool in one file),
                                 dist/hermes-ten-runs.md (the test), dist/SHA256SUMS.txt
 
-Only files that git knows go in. The same input always gives the same ZIP, byte for byte.
+Only files that git knows go in. The same input gives the same ZIP, byte for byte. (Python 3.14 on Windows compresses
+the same files a little differently, so a ZIP made there has another checksum.)
 """
 import hashlib
 import re
