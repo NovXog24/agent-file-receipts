@@ -14,8 +14,10 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from agent_receipts import bridge, checker, mcp_server, window  # noqa: E402
-from agent_receipts.__main__ import LIAR, main  # noqa: E402
+from agent_receipts.__main__ import main  # noqa: E402
 from agent_receipts.workspace import MAX_WRITE, BrokenLog, Log, Workspace  # noqa: E402
+
+LIAR = Path(__file__).resolve().parents[1] / "agent_receipts/liar.py"
 
 
 class Case(unittest.TestCase):

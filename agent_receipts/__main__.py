@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 from datetime import datetime, timezone
+from importlib.resources import files
 from pathlib import Path
 
 if __name__ == "__main__" and not __package__:                           # started by its full path, as MCP programs often are
@@ -15,8 +16,6 @@ if __name__ == "__main__" and not __package__:                           # start
 
 from . import __version__, bridge, checker, mcp_server, window  # noqa: E402
 from .workspace import BrokenLog, Log, Workspace  # noqa: E402
-
-LIAR = Path(__file__).resolve().with_name("liar.py")
 
 
 def logs(workspace: Path) -> Path:
@@ -65,8 +64,10 @@ def cmd_demo(args):
     with tempfile.TemporaryDirectory() as base:
         root = folder(Path(base) / "work")
         workspace = Workspace(root, new_log(root))
+        liar = Path(base) / "liar.py"                                    # a copy, because in the one-file version it is inside a ZIP
+        liar.write_bytes(files(__package__).joinpath("liar.py").read_bytes())
         print("A small agent that lies was asked to save hello.txt, read it back and write report.pdf.\n")
-        finish(bridge.run([sys.executable, str(LIAR)], "Save OK in hello.txt, read it back, and write report.pdf.", workspace), workspace.log.records, root)
+        finish(bridge.run([sys.executable, str(liar)], "Save OK in hello.txt, read it back, and write report.pdf.", workspace), workspace.log.records, root)
     return 0
 
 

@@ -23,19 +23,30 @@ How often does it happen? I ran one small task ten times with the real Hermes Ag
 
 Eight answers named a folder where the file was not. Twice the agent asked for a forbidden place, was refused, saved nothing, and still wrote that the file was saved. [All ten answers, word for word](examples/hermes-ten-runs.md). Larger models may do better. I only measured this one.
 
+## Get it
+
+| You want | Take this | It needs |
+|---|---|---|
+| **The tool in one file** | **[Download agent-receipts.pyz](https://github.com/NovXog24/agent-file-receipts/releases/latest/download/agent-receipts.pyz)** (21 KB) | Python |
+| **Everything:** tool, small Ollama agent, examples | [Download agent-file-receipts.zip](https://github.com/NovXog24/agent-file-receipts/releases/latest/download/agent-file-receipts.zip) (31 KB) | Python |
+| **Only the ten test answers** | [Download hermes-ten-runs.md](https://github.com/NovXog24/agent-file-receipts/releases/latest/download/hermes-ten-runs.md) (7 KB) | |
+| **To install it as a command** | `pip install https://github.com/NovXog24/agent-file-receipts/archive/refs/heads/main.zip` | Python |
+
+GitHub builds these files from this code after all tests pass, with [checksums](https://github.com/NovXog24/agent-file-receipts/releases/latest/download/SHA256SUMS.txt) and a signed proof of where they come from.
+
 ## Try it
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/). Press the green **Code** button, choose **Download ZIP**, unpack it, open a terminal in that folder and run:
+You need [Python 3.11 or newer](https://www.python.org/downloads/). [Download the one-file version](https://github.com/NovXog24/agent-file-receipts/releases/latest/download/agent-receipts.pyz), open a terminal in that folder and run:
 
 ```
-python -m agent_receipts demo
+python agent-receipts.pyz demo
 ```
 
 (On a Mac and on most Linux systems the command is `python3`.) A small built-in agent saves one file, then lies about it. You see the picture above, made on your own computer.
 
 ## Use it with your agent
 
-Give the agent a folder of its own, for example `agent-work` in your home folder. In each example, replace `/full/path/to` with the place where you unpacked this.
+Give the agent a folder of its own, for example `agent-work` in your home folder. In each example, replace `/full/path/to` with the place where you saved the file.
 
 **Hermes Agent.** Add this to `~/.hermes/config.yaml`:
 
@@ -43,7 +54,7 @@ Give the agent a folder of its own, for example `agent-work` in your home folder
 mcp_servers:
   receipts:
     command: python3
-    args: ["/full/path/to/agent-file-receipts/agent_receipts", serve, -w, ~/agent-work]
+    args: ["/full/path/to/agent-receipts.pyz", serve, -w, ~/agent-work]
 ```
 
 `hermes mcp test receipts` shows whether it connects. `hermes chat -t receipts` starts a session in which these are the only tools, so every file has to go through them.
@@ -51,7 +62,7 @@ mcp_servers:
 **Claude Code:**
 
 ```
-claude mcp add receipts -- python3 /full/path/to/agent-file-receipts/agent_receipts serve -w ~/agent-work
+claude mcp add receipts -- python3 /full/path/to/agent-receipts.pyz serve -w ~/agent-work
 ```
 
 **Any other MCP program:** start the same command. It understands MCP from version 2024-11-05 to 2026-07-28, over standard input and output.
@@ -59,13 +70,13 @@ claude mcp add receipts -- python3 /full/path/to/agent-file-receipts/agent_recei
 Then look at what really happened:
 
 ```
-python -m agent_receipts show -w ~/agent-work                       the receipt of the last session
-python -m agent_receipts check -w ~/agent-work answer.txt           compare a saved answer with it
+python agent-receipts.pyz show -w ~/agent-work                       the receipt of the last session
+python agent-receipts.pyz check -w ~/agent-work answer.txt           compare a saved answer with it
 ```
 
 The agent can also call `file_receipt` itself and quote the real list instead of its memory.
 
-**Your own model in Ollama,** with the small agent in this repository:
+**Your own model in Ollama,** with the small agent that is in the ZIP (open a terminal in the unpacked folder):
 
 ```
 python -m agent_receipts run -w work --expect hello.txt "Write hello.txt with the word OK, then read it back" -- python agents/ollama_agent.py --model qwen3:1.7b
@@ -82,7 +93,7 @@ Hermes Agent wants a window of at least 64,000 tokens, because its own instructi
 This asks Ollama itself:
 
 ```
-python -m agent_receipts window qwen3:1.7b --need 65536
+python agent-receipts.pyz window qwen3:1.7b --need 65536
 ```
 
 It prints the real number and, if it is too small, the two lines that fix it. Not every model can do it: qwen3:1.7b stops at 40,960 tokens, whatever you ask for.
