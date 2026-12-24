@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-file-receipts"
+version = "1.0.0"
+description = "Proof of what an AI agent really did to your files, taken from the tools and not from its words"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Novid Atkinson" }]
+keywords = ["ai-agents", "mcp", "hermes-agent", "ollama", "audit-log", "hallucination", "verification"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/NovXog24/agent-file-receipts"
+Author = "https://github.com/NovXog24"
+
+[project.scripts]
+agent-receipts = "agent_receipts.__main__:main"
+
+[tool.setuptools]
+packages = ["agent_receipts"]

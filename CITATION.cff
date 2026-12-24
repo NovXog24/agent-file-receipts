@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this project, please credit it like this."
+title: "Agent File Receipts: proof of what an AI agent really did to your files"
+type: software
+authors:
+  - family-names: Atkinson
+    given-names: Novid
+    affiliation: Uncommon Eco
+repository-code: "https://github.com/NovXog24/agent-file-receipts"
+url: "https://uncommoneco.com"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-24"
